@@ -356,7 +356,7 @@ function renderDashboard() {
                         <div class="badge" style="background:#dc2626;">Law / Politics Sim</div>
                         <div style="font-size: 80px; margin: 10px 0;">🏛️</div>
                         <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">삼권분립 마블 보드게임</h3>
-                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">주사위를 굴리며 헌법재판소, 입법부, 사법부 등 국가 기관을 점령하세요.</p>
+                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">국회, 정부, 법원이 되어 서로 견제하며 나라의 문제를 풀어 보세요.</p>
                     </div>
 
                     <div class="glass-card menu-card" onclick="window.location.href='consulting_tycoon.html'" style="flex: 1; min-width: 320px; padding: 2rem;">
