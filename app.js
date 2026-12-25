@@ -335,7 +335,7 @@ function renderDashboard() {
                         <div class="badge" style="background:#eab308;">New Sub-Menu</div>
                         <div style="font-size: 80px; margin: 10px 0;">🏛️</div>
                         <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">알렉산드로스 모의재판</h3>
-                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">과연 그는 폭군인가 영웅인가? 단서를 역사 크라임씬에서 변호하세요.</p>
+                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">영웅일까, 정복자일까? 서로 다른 사료를 비교해 배심원을 설득하세요.</p>
                     </div>
 
                     <div class="glass-card menu-card" onclick="window.location.href='habitus_sim.html'" style="flex: 1; min-width: 320px; padding: 2rem;">
