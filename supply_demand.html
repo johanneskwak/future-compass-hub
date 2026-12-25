@@ -10,6 +10,7 @@
 </head>
 <body>
 <header class="bar"><a href="index.html">← 게임 목록</a><b>수요와 공급 장터</b><button id="restart" hidden>처음부터</button></header>
+<script>/* 앱이나 홈페이지 안에 끼워 열면 목록 링크를 숨긴다 */if(self!==top)document.querySelector('.bar a').style.display='none'</script>
 <div id="plaza" class="plaza"><p id="sign" class="sign"></p></div>
 <main id="app" tabindex="-1"></main>
 <footer>장터의 뉴스와 값은 모두 수업용으로 만든 가상 설정이에요.</footer>

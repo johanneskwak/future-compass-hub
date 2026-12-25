@@ -10,6 +10,7 @@
 </head>
 <body>
 <header class="bar"><a href="index.html">← 게임 목록</a><b>역전의 명수</b><button id="restart" hidden>사건 다시 고르기</button></header>
+<script>/* 앱이나 홈페이지 안에 끼워 열면 목록 링크를 숨긴다 */if(self!==top)document.querySelector('.bar a').style.display='none'</script>
 <main id="app" tabindex="-1"></main>
 <footer>수업용으로 만든 가상 사건이에요. 실제 사건의 결과는 사실관계에 따라 달라지며, 이 게임은 법률 상담이 아니에요.</footer>
 <script src="trial/cases.js"></script>

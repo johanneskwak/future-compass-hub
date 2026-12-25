@@ -10,6 +10,7 @@
 </head>
 <body>
 <header class="bar"><a href="index.html">← 게임 목록</a><b>삼권분립 마블</b><button id="restart" hidden>처음부터</button></header>
+<script>/* 앱이나 홈페이지 안에 끼워 열면 목록 링크를 숨긴다 */if(self!==top)document.querySelector('.bar a').style.display='none'</script>
 <main id="app" tabindex="-1"></main>
 <footer>안건과 의석수, 재판관 의견은 수업용으로 만든 가상 설정이에요. 실제 절차는 게임보다 복잡해요.</footer>
 <script src="branches/rules.js"></script>
