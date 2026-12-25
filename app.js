@@ -348,8 +348,8 @@ function renderDashboard() {
                     <div class="glass-card menu-card" onclick="window.location.href='supply_demand.html'" style="flex: 1; min-width: 320px; padding: 2rem;">
                         <div class="badge" style="background:#10b981;">Economy Sim</div>
                         <div style="font-size: 80px; margin: 10px 0;">⚖️</div>
-                        <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">수요와 공급 게임</h3>
-                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">자원 비대칭과 화폐의 탄생, 시장의 원리를 체험하는 시뮬레이션입니다.</p>
+                        <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">수요와 공급 장터</h3>
+                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">장터에서 팀마다 값을 부르고, 그 값이 모여 수요·공급 곡선과 시장 가격이 되는 것을 직접 보는 게임이에요.</p>
                     </div>
 
                     <div class="glass-card menu-card" onclick="window.location.href='separation_of_powers.html'" style="flex: 1; min-width: 320px; padding: 2rem;">
