@@ -135,8 +135,8 @@
                 if (ownedCount >= PURCHASABLE_INDICES.length) {
                     state.gameOver = true;
                     const maxScore = Math.max(...state.scores);
-                    const winners = state.scores.map((s, i) => s === maxScore ? \`P\${i+1}\` : null).filter(Boolean);
-                    state.message = \`🎉 게임 종료! 모든 땅이 점령되었습니다. 최종 우승은 \${winners.join(', ')} (점수: \${maxScore}점) 입니다! 🎉\`;
+                    const winners = state.scores.map((s, i) => s === maxScore ? `P${i+1}` : null).filter(Boolean);
+                    state.message = `🎉 게임 종료! 모든 땅이 점령되었습니다. 최종 우승은 ${winners.join(', ')} (점수: ${maxScore}점) 입니다! 🎉`;
                 }
             };
 
@@ -151,9 +151,9 @@
                 if (newPos >= BOARD_DATA.length) {
                     newPos = newPos % BOARD_DATA.length;
                     s.scores[pIdx] += 20;
-                    s.message = \`[P\${pIdx+1}] 출발선을 통과하여 월급 20점을 받았습니다! <br/>\`;
+                    s.message = `[P${pIdx+1}] 출발선을 통과하여 월급 20점을 받았습니다! <br/>`;
                 } else {
-                    s.message = \`[P\${pIdx+1}] \${BOARD_DATA[newPos].name}에 도착했습니다. <br/>\`;
+                    s.message = `[P${pIdx+1}] ${BOARD_DATA[newPos].name}에 도착했습니다. <br/>`;
                 }
 
                 s.positions[pIdx] = newPos;
@@ -163,10 +163,10 @@
                 if (space.type === "감옥") {
                     const event = JAIL_EVENTS[Math.floor(Math.random() * JAIL_EVENTS.length)];
                     s.scores[pIdx] += event.penalty;
-                    s.message += \`🚨 <b>경찰서:</b> \${event.desc}\`;
+                    s.message += `🚨 <b>경찰서:</b> ${event.desc}`;
                 } else if (space.type === "찬스") {
                     const event = CHANCE_EVENTS[Math.floor(Math.random() * CHANCE_EVENTS.length)];
-                    s.message += \`🔑 <b>황금열쇠:</b> \${event.desc}\`;
+                    s.message += `🔑 <b>황금열쇠:</b> ${event.desc}`;
                     if (event.type === "normal") {
                         s.scores[pIdx] += event.reward;
                     } else if (event.type === "lose_space") {
@@ -175,7 +175,7 @@
                             if (s.ownedSpaces[ts] !== undefined) {
                                 const owner = s.ownedSpaces[ts];
                                 delete s.ownedSpaces[ts];
-                                s.message += \`<br/>➡ 앗! P\${owner+1}님이 소유했던 '\${BOARD_DATA[ts].name}'의 주인이 사라졌습니다!\`;
+                                s.message += `<br/>➡ 앗! P${owner+1}님이 소유했던 '${BOARD_DATA[ts].name}'의 주인이 사라졌습니다!`;
                                 lost = true;
                             }
                         });
@@ -187,7 +187,7 @@
                         });
                         penalized.forEach(oIdx => {
                             s.scores[oIdx] -= event.penalty;
-                            s.message += \`<br/>➡ P\${oIdx+1}님이 \${event.penalty}포인트를 잃었습니다.\`;
+                            s.message += `<br/>➡ P${oIdx+1}님이 ${event.penalty}포인트를 잃었습니다.`;
                         });
                         if (penalized.size === 0) s.message += "<br/>➡ 자격을 갖춘 플레이어가 없어 아무 일도 일어나지 않았습니다.";
                     } else if (event.type === "teacher_eval") {
@@ -199,7 +199,7 @@
                         const owner = s.ownedSpaces[newPos];
                         if (owner === pIdx) s.message += "<br/>나의 구역입니다. 편안하게 휴식합니다.";
                         else {
-                            s.message += \`<br/>앗! P\${owner+1}의 구역입니다. 통행료 5포인트를 지불합니다.\`;
+                            s.message += `<br/>앗! P${owner+1}의 구역입니다. 통행료 5포인트를 지불합니다.`;
                             s.scores[pIdx] -= 5;
                             s.scores[owner] += 5;
                         }
@@ -222,10 +222,10 @@
                 if (answer === s.currentQuiz.answer) {
                     s.scores[pIdx] += 15;
                     s.ownedSpaces[s.positions[pIdx]] = pIdx;
-                    s.message = \`정답입니다! 15포인트를 획득하고 \${BOARD_DATA[s.positions[pIdx]].name}을(를) 점령했습니다.\`;
+                    s.message = `정답입니다! 15포인트를 획득하고 ${BOARD_DATA[s.positions[pIdx]].name}을(를) 점령했습니다.`;
                 } else {
                     s.scores[pIdx] -= 5;
-                    s.message = \`오답입니다. 올바른 정답은 '\${s.currentQuiz.answer}' 입니다. 5포인트를 잃었습니다.\`;
+                    s.message = `오답입니다. 올바른 정답은 '${s.currentQuiz.answer}' 입니다. 5포인트를 잃었습니다.`;
                 }
                 s.currentQuiz = null;
                 s.currentTurn = (pIdx + 1) % s.numPlayers;
@@ -238,10 +238,10 @@
                 const pIdx = s.currentTurn;
                 if (success) {
                     s.scores[pIdx] += 30;
-                    s.message = \`[P\${pIdx+1}] 미션 성공! 선생님의 인정으로 30포인트를 획득했습니다.\`;
+                    s.message = `[P${pIdx+1}] 미션 성공! 선생님의 인정으로 30포인트를 획득했습니다.`;
                 } else {
                     s.scores[pIdx] -= 10;
-                    s.message = \`[P\${pIdx+1}] 미션 실패! 10포인트가 차감되었습니다.\`;
+                    s.message = `[P${pIdx+1}] 미션 실패! 10포인트가 차감되었습니다.`;
                 }
                 s.teacherEvalPending = false;
                 s.currentTurn = (pIdx + 1) % s.numPlayers;
@@ -271,7 +271,7 @@
                     
                     <div className="score-board">
                         {gameState.scores.map((score, i) => (
-                            <div key={i} className={\`score-card \${i === gameState.currentTurn && !gameState.gameOver ? 'active' : ''}\`} style={{backgroundColor: i === gameState.currentTurn ? '#eff6ff' : '#f8fafc', color: playerColors[i]}}>
+                            <div key={i} className={`score-card ${i === gameState.currentTurn && !gameState.gameOver ? 'active' : ''}`} style={{backgroundColor: i === gameState.currentTurn ? '#eff6ff' : '#f8fafc', color: playerColors[i]}}>
                                 P{i+1} 점수: {score} {i === gameState.currentTurn ? '(현재 턴)' : ''}
                             </div>
                         ))}
@@ -286,12 +286,12 @@
                                     const owner = gameState.ownedSpaces[cellIdx];
                                     
                                     return (
-                                        <div key={\`cell-\${rIdx}-\${cIdx}\`} className="board-cell" style={{backgroundColor: colorMap[space.type]}}>
+                                        <div key={`cell-${rIdx}-${cIdx}`} className="board-cell" style={{backgroundColor: colorMap[space.type]}}>
                                             <div className="cell-title">{space.name}</div>
                                             {owner !== undefined && <div className="cell-owner" style={{color: playerColors[owner]}}>[P{owner+1} 소유]</div>}
                                             <div className="player-tokens">
                                                 {playersHere.map(p => (
-                                                    <div key={\`token-\${p}\`} className="token" style={{backgroundColor: playerColors[p]}}>P{p+1}</div>
+                                                    <div key={`token-${p}`} className="token" style={{backgroundColor: playerColors[p]}}>P{p+1}</div>
                                                 ))}
                                             </div>
                                         </div>
@@ -310,7 +310,7 @@
                                         </div>
                                     );
                                 }
-                                return <div key={\`empty-\${rIdx}-\${cIdx}\`} style={{background:'transparent'}}></div>;
+                                return <div key={`empty-${rIdx}-${cIdx}`} style={{background:'transparent'}}></div>;
                             })
                         )}
                     </div>
