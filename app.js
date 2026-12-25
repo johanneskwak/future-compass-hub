@@ -363,7 +363,7 @@ function renderDashboard() {
                         <div class="badge" style="background:#6366f1;">Business Sim</div>
                         <div style="font-size: 80px; margin: 10px 0;">🏢</div>
                         <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">컨설팅 타이쿤</h3>
-                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">위기에 처한 기업을 구하는 컨설턴트가 되어 파산을 막아주세요.</p>
+                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">사장, 직원, 주민의 속마음을 듣고 예산 안에서 모두가 받아들일 계획을 만드는 협상 게임이에요.</p>
                     </div>
 
                     <div class="glass-card menu-card" onclick="window.location.href='mock_investment_game.html'" style="flex: 1; min-width: 320px; padding: 2rem;">
