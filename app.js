@@ -327,8 +327,8 @@ function renderDashboard() {
                     <div class="glass-card menu-card" onclick="window.location.href='fund_manager.html'" style="flex: 1; min-width: 320px; padding: 2rem;">
                         <div class="badge" style="background:#3b82f6;">Trading Mission</div>
                         <div style="font-size: 80px; margin: 10px 0;">📈</div>
-                        <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">2010 펀드매니저 미션</h3>
-                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">자산 비중을 100% 분배하여 1년 후 10% 이상의 수익률을 창출하라.</p>
+                        <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">펀드매니저 미션</h3>
+                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">뉴스가 믿을 만한지 따지고 돈을 나눠, 고객이 견딜 수 있는 손실 안에서 목표를 이루는 게임이에요.</p>
                     </div>
 
                     <div class="glass-card menu-card" onclick="window.location.href='mock_trial.html'" style="flex: 1; min-width: 320px; padding: 2rem;">
