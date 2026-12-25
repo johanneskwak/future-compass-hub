@@ -10,6 +10,7 @@
 </head>
 <body>
 <header class="bar"><a href="index.html">← 게임 목록</a><b>글로벌 모의투자</b><button id="restart" hidden>처음부터</button></header>
+<script>/* 앱이나 홈페이지 안에 끼워 열면 목록 링크를 숨긴다 */if(self!==top)document.querySelector('.bar a').style.display='none'</script>
 <div id="map" class="map"></div>
 <main id="app" tabindex="-1"></main>
 <footer>나라와 사건, 숫자는 모두 수업용으로 만든 가상 설정이에요. 실제 투자를 권하지 않아요.</footer>

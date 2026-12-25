@@ -10,6 +10,7 @@
 </head>
 <body>
 <header class="bar"><a href="index.html">← 게임 목록</a><b>시간의 은행</b><button id="restart" hidden>처음부터</button></header>
+<script>/* 앱이나 홈페이지 안에 끼워 열면 목록 링크를 숨긴다 */if(self!==top)document.querySelector('.bar a').style.display='none'</script>
 <div id="plaza" class="plaza"><p id="sign" class="sign"></p></div>
 <main id="app" tabindex="-1"></main>
 <footer>나라와 사건, 연도는 실제 역사예요. 금화로 셈한 결과는 역사의 흐름에 맞춰 어림한 값이고, 투자를 권하는 게임이 아니에요.</footer>
