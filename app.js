@@ -370,7 +370,7 @@ function renderDashboard() {
                         <div class="badge" style="background:#ea580c;">Investment Sim</div>
                         <div style="font-size: 80px; margin: 10px 0;">📊</div>
                         <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">글로벌 모의투자 보드게임</h3>
-                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">과거로 돌아가 거시경제 퀴즈를 맞히고 투자를 통해 자산을 불리세요.</p>
+                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">2~4팀이 세계 뉴스와 환율을 읽고, 협상하며 여섯 나라에 투자하는 보드게임이에요.</p>
                     </div>
 
                     <div class="glass-card menu-card" onclick="window.location.href='social_mock_trial.html'" style="flex: 1; min-width: 320px; padding: 2rem;">
