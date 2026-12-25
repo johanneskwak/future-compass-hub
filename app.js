@@ -383,8 +383,8 @@ function renderDashboard() {
                     <div class="glass-card menu-card" onclick="window.location.href='bond_history.html'" style="flex: 1; min-width: 320px; padding: 2rem;">
                         <div class="badge" style="background:#4f46e5;">Economy / History Sim</div>
                         <div style="font-size: 80px; margin: 10px 0;">💵</div>
-                        <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">채권 역사 프리미엄 게임</h3>
-                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">연준의 역사적 결정 속에서 살아남아라. 채권을 직접 선택하며 배우는 인터랙티브 시뮬레이션입니다.</p>
+                        <h3 style="font-size: 1.6rem; color: #fff; margin: 0;">시간의 은행: 채권의 역사</h3>
+                        <p style="font-size: 1rem; color: #cbd5e1; margin-top: 0.5rem;">1340년부터 2020년까지, 당시 자료만 읽고 어느 나라에 얼마 동안 돈을 빌려줄지 정하는 게임이에요.</p>
                     </div>
 
                     <div class="glass-card menu-card" onclick="window.open('https://historymonopoly.vercel.app/', '_blank')" style="flex: 1; min-width: 320px; padding: 2rem;">
