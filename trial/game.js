@@ -19,7 +19,9 @@ try {
 const save = () => { try { S ? localStorage.setItem(KEY, JSON.stringify(S)) : localStorage.removeItem(KEY); } catch (e) { /* 저장이 막혀도 진행 */ } };
 const C = () => CASES[S.c];
 const me = () => C()[S.side], opp = () => C()[other(S.side)];
-const FACE = { A: '🧑‍💼', B: '👩‍⚖️' };
+const ART = TRIAL.ART, ALEX = !!M.stance, BG = { A: '#cfe0ee', B: '#f1dcd2' };
+// 법정 그림: 지금 말하는 쪽을 비추고, 앞선 쟁점의 결과를 표정에 담는다.
+const courtNow = () => { const h = S.ph === 'result' ? S.hist[S.k] : S.k ? S.hist[S.k - 1] : null, on = S.ph === 'result' ? 'J' : S.ph === 'argue' ? S.side : other(S.side); return ART.court(C().id, ALEX, { on, a: h ? (h.aWins ? 1 : -1) : 0, b: h ? (h.aWins ? -1 : 1) : 0 }); };
 let first = true;
 function go(ph) { S.ph = ph; render(true); }
 
@@ -38,23 +40,23 @@ function scale(a) {
   ${[[70, C().A], [330, C().B]].map(([x, n]) => `<g class="pan" style="transform-origin:${x}px 48px"><path d="M${x} 48L${x - 34} 108M${x} 48L${x + 34} 108" stroke="#51616f" stroke-width="2.5"/><path d="M${x - 42} 108h84q-6 26-42 26t-42-26z" fill="#c9a95c"/><text x="${x}" y="157" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2a38">${n}</text></g>`).join('')}</g></svg>`;
 }
 const strength = v => v >= 3 ? '강하게 뒷받침' : v === 2 ? '어느 정도 뒷받침' : v === 1 ? '조금 뒷받침' : v === 0 ? '이 쟁점과 관련 없음' : '상대에게 유리';
-const say = (who, text, mine) => `<div class="say ${mine ? 'me' : ''}"><div class="face" aria-hidden="true">${who === M.judge ? M.judgeFace : FACE[mine ? S.side : other(S.side)]}</div><div class="bub"><small>${who}</small>${text}</div></div>`;
+const say = (who, text, mine) => `<div class="say ${mine ? 'me' : ''}"><div class="face" aria-hidden="true">${who === M.judge ? ART.judge(ALEX, true) : ART.portrait(C().id, mine ? S.side : other(S.side), 0, true, BG[mine ? S.side : other(S.side)])}</div><div class="bub"><small>${who}</small>${text}</div></div>`;
 const burdenOf = (c, s) => { const n = c.issues.filter(i => i.burden === s).length; return n > 1 ? '증명할 책임이 많아 더 어려워요.' : '상대의 증명에 빈틈이 있는지 살펴요.'; };
 const src = e => e.src ? `<p class="src">${e.src}</p>` : '';
 const stance = (k, label) => `<div class="stack"><h3>${label}</h3><div class="stance">${M.stance.map((x, i) => `<button class="opt" data-${k}="${i}" aria-pressed="${S[k] === i}">${x}</button>`).join('')}</div></div>`;
 const steps = () => `<ol class="steps">${['상대 증거 반박', '내 주장', '상대의 공격', '쟁점 판단'].map((n, i) => `<li ${['rebut', 'argue', 'attack', 'result'][i] === S.ph ? 'aria-current="step"' : ''}>${n}</li>`).join('')}</ol>`;
-const issueHead = () => { const is = C().issues[S.k]; return `<div class="stack">${steps()}<h2>쟁점 ${S.k + 1}. ${is.t}?</h2></div><div class="paper stack"><p>${is.rule}</p><p class="law">${is.law}<br>증명해야 하는 쪽: <b>${C()[is.burden]}</b>${C().kind === '형사' ? ' · 형사재판이라 더 확실하게 증명해야 해요.' : ''}</p></div>`; };
+const issueHead = () => { const is = C().issues[S.k]; return `${courtNow()}<div class="stack">${steps()}<h2>쟁점 ${S.k + 1}. ${is.t}?</h2></div><div class="paper stack"><p>${is.rule}</p><p class="law">${is.law}<br>증명해야 하는 쪽: <b>${C()[is.burden]}</b>${C().kind === '형사' ? ' · 형사재판이라 더 확실하게 증명해야 해요.' : ''}</p></div>`; };
 
 const VIEWS = {
   home() {
-    return `<div class="stack"><h1>${M.h1}</h1><p class="lead">${M.lead(AP)}</p></div>
-    <div class="cases">${CASES.map((c, i) => `<button class="case" data-c="${i}"><span class="ic" aria-hidden="true">${c.icon}</span><h3>${c.title}</h3><span>${c.ask}</span><span class="meta">${M.meta(c)}</span></button>`).join('')}</div>`;
+    return `<div class="hero">${ART.court(CASES[0].id, ALEX, { a: 1, b: 1 })}</div><div class="stack"><h1>${M.h1}</h1><p class="lead">${M.lead(AP)}</p></div>
+    <div class="cases">${CASES.map((c, i) => `<button class="case" data-c="${i}">${ART.scene(c.id)}<h3>${c.title}</h3><span>${c.ask}</span><span class="meta">${M.meta(c)}</span></button>`).join('')}</div>`;
   },
   side() {
     const c = C();
-    return `<div class="stack"><h1>${c.title}</h1><p class="lead">${c.story}</p></div>
+    return `<div class="intro">${ART.scene(c.id, `${c.title} 장면 그림`)}<div class="stack"><h1>${c.title}</h1><p class="lead">${c.story}</p></div></div>
     ${M.stance ? stance('pre', '시작하기 전, 알렉산드로스는 어떤 사람에 가깝다고 생각하나요?') : ''}
-    <div class="stack"><h2>누구를 맡을까요?</h2><div class="sides">${['A', 'B'].map(s => `<button class="opt" data-s="${s}"><h3>${c[s]}</h3><span>${c.issues[0][s === 'A' ? 'a' : 'b']}</span><span class="law">${burdenOf(c, s)}</span></button>`).join('')}</div></div>
+    <div class="stack"><h2>누구를 맡을까요?</h2><div class="sides">${['A', 'B'].map(s => `<button class="opt pickside" data-s="${s}">${ART.portrait(c.id, s, 1, false, BG[s])}<h3>${c[s]}</h3><span>${c.issues[0][s === 'A' ? 'a' : 'b']}</span><span class="law">${burdenOf(c, s)}</span></button>`).join('')}</div></div>
     <div class="paper stack"><h3>이 재판에서 따질 것</h3><ul>${c.issues.map(i => `<li>${i.t}</li>`).join('')}</ul></div>`;
   },
   invest() {
@@ -63,8 +65,8 @@ const VIEWS = {
     <div class="ap" role="status"><span>남은 조사 <b>${S.ap}번</b></span><span class="pips" aria-hidden="true">${'●'.repeat(S.ap)}${'○'.repeat(AP - S.ap)}</span></div>
     <div class="leads">${c.ev.map((e, i) => {
       const f = S.found.includes(i), v = S.ver.includes(i);
-      return f ? `<div class="ev"><h3>${e.n}</h3>${src(e)}<p>${e.d}</p><p class="${v ? 'fix' : 'flaw'}">${v ? '검증함: ' + e.fix : '약점: ' + e.flaw}</p>${v ? '' : `<button class="btn sub sm" data-v="${i}" ${S.ap ? '' : 'disabled'} aria-label="${e.n} 검증하기">검증하기</button>`}</div>`
-        : `<div class="ev closed"><h3>${e.n}</h3>${src(e)}<p>${e.tease}</p><button class="btn sm" data-f="${i}" ${S.ap ? '' : 'disabled'} aria-label="${e.n} 조사하기">조사하기</button></div>`;
+      return f ? `<div class="ev${v ? ' checked' : ''}"><div class="evh">${ART.icon(e.n)}<h3>${e.n}</h3></div>${src(e)}<p>${e.d}</p><p class="${v ? 'fix' : 'flaw'}">${v ? '검증함: ' + e.fix : '약점: ' + e.flaw}</p>${v ? '' : `<button class="btn sub sm" data-v="${i}" ${S.ap ? '' : 'disabled'} aria-label="${e.n} 검증하기">검증하기</button>`}</div>`
+        : `<div class="ev closed"><div class="evh">${ART.icon(e.n)}<h3>${e.n}</h3></div>${src(e)}<p>${e.tease}</p><button class="btn sm" data-f="${i}" ${S.ap ? '' : 'disabled'} aria-label="${e.n} 조사하기">조사하기</button></div>`;
     }).join('')}</div>
     <div class="paper stack"><h3>따질 쟁점</h3><ul>${c.issues.map(i => `<li>${i.t}</li>`).join('')}</ul></div>
     <button class="btn" id="court" ${S.found.length ? '' : 'disabled'}>${S.ap ? `조사 ${S.ap}번을 남기고 법정으로` : '법정으로'}</button>`;
@@ -78,7 +80,7 @@ const VIEWS = {
   argue() {
     const c = C(), is = c.issues[S.k], t = S.t;
     return `${issueHead()}${say(me(), is[S.side === 'A' ? 'a' : 'b'], true)}
-    <div class="stack"><h3>증거를 2개까지 고르세요</h3><p class="lead">관련 없는 증거는 도움이 안 되고, 상대에게 유리한 증거를 내면 오히려 불리해져요. 낼 만한 증거가 없으면 비워 둬도 돼요.</p><div class="leads">${S.found.map(i => `<button class="opt" data-p="${i}" aria-pressed="${t.picks.includes(i)}"><h3>${c.ev[i].n}${S.ver.includes(i) ? ' ✓ 검증함' : ''}</h3>${c.ev[i].src ? `<span class="src">${c.ev[i].src}</span>` : ''}<span>${c.ev[i].d}</span></button>`).join('')}</div></div>
+    <div class="stack"><h3>증거를 2개까지 고르세요</h3><p class="lead">관련 없는 증거는 도움이 안 되고, 상대에게 유리한 증거를 내면 오히려 불리해져요. 낼 만한 증거가 없으면 비워 둬도 돼요.</p><div class="leads">${S.found.map(i => `<button class="opt" data-p="${i}" aria-pressed="${t.picks.includes(i)}"><span class="evh">${ART.icon(c.ev[i].n)}<h3>${c.ev[i].n}${S.ver.includes(i) ? ' ✓ 검증함' : ''}</h3></span>${c.ev[i].src ? `<span class="src">${c.ev[i].src}</span>` : ''}<span>${c.ev[i].d}</span></button>`).join('')}</div></div>
     <div class="stack"><h3>주장을 뒷받침할 논리를 고르세요</h3>${S.reasons.map((r, i) => `<button class="opt" data-r="${i}" aria-pressed="${t.rPick === i}">${r[0]}</button>`).join('')}</div>
     <div class="stack"><label for="note"><b>왜 이 증거를 골랐나요?</b> 한 줄로 적어 두면 마지막 기록에 남아요. (선택)</label><textarea id="note" maxlength="300"></textarea></div>
     <button class="btn" id="submit" ${t.rPick == null ? 'disabled' : ''}>${t.picks.length ? '주장하기' : '증거 없이 주장하기'}</button>`;
@@ -103,7 +105,7 @@ const VIEWS = {
   end() {
     const c = C(), v = c.verdict(S.hist.map(h => h.aWins)), mine = v[0] === S.side, missed = c.ev.map((_, i) => i).filter(i => !S.found.includes(i));
     const cnt = f => S.hist.filter(f).length;
-    return `<div class="paper verdict"><div class="stamp">${v[0] === 'part' ? '일부<br>인정' : mine ? '승소' : '패소'}</div><div class="stack"><h1>${v[1]}</h1><p>${v[2]}</p></div></div>
+    return `${ART.court(c.id, ALEX, { on: 'J', a: v[0] === 'A' ? 1 : v[0] === 'B' ? -1 : 0, b: v[0] === 'B' ? 1 : v[0] === 'A' ? -1 : 0 })}<div class="paper verdict"><div class="stamp">${v[0] === 'part' ? '일부<br>인정' : mine ? '승소' : '패소'}</div><div class="stack"><h1>${v[1]}</h1><p>${v[2]}</p></div></div>
     <div class="stack"><h2>쟁점별 판단</h2><div class="tbl paper"><table><thead><tr><th>쟁점</th><th>재판부 판단</th><th>내가 낸 증거</th></tr></thead><tbody>${c.issues.map((is, k) => `<tr><td>${is.t}</td><td>${S.hist[k].aWins ? c.A : c.B}</td><td>${S.hist[k].picks.map(i => c.ev[i].n).join(', ') || '없음'}</td></tr>`).join('')}</tbody></table></div></div>
     <div class="stack"><h2>나의 변론 돌아보기</h2><p class="lead">판결과 변론의 질은 달라요. 잘 변론해도 증명할 책임 때문에 질 수 있어요.</p><div class="paper"><ul>
       <li>알맞은 논리를 고른 쟁점: 3개 중 ${cnt(h => h.good)}개</li><li>상대 증거의 약점을 찾은 쟁점: 3개 중 ${cnt(h => h.rebutOk)}개</li><li>도움이 되는 증거만 낸 쟁점: 3개 중 ${cnt(h => h.clean)}개</li><li>조사한 증거 ${S.found.length}개, 그중 검증한 증거 ${S.ver.length}개</li></ul></div></div>

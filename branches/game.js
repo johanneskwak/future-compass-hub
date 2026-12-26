@@ -1,5 +1,5 @@
 (() => {
-const { ISSUES, ROLES, ROLE_OF, ROUNDS, LIMIT, MAX, LAWS, start, issue, bill, options, act, next, ai, winners, shuffle } = BRANCH;
+const { ISSUES, ROLES, ROLE_OF, ROUNDS, LIMIT, MAX, LAWS, start, issue, bill, options, act, next, ai, winners, shuffle, ART } = BRANCH;
 const KEY = 'separation-v2', $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const sgn = x => (x > 0 ? '+' : '') + x;
@@ -22,7 +22,7 @@ function board() {
   const node = k => {
     const [x, y] = P[k]; let dots = '';
     for (let i = 0; i < LIMIT; i++) { const t = Math.PI * (0.75 + 1.5 * i / (LIMIT - 1)); dots += `<circle cx="${x + 46 * Math.cos(t)}" cy="${y + 46 * Math.sin(t)}" r="6.5" fill="${i < S.pow[k] ? `var(--${k})` : '#fff'}" stroke="${i === LIMIT - 1 ? 'var(--warn)' : `var(--${k})`}" stroke-width="2"/>`; }
-    return `<circle cx="${x}" cy="${y}" r="36" fill="var(--${k}b)"/><text x="${x}" y="${y}" text-anchor="middle" font-size="19" font-weight="700" fill="var(--${k})">${ROLES[k]}</text><text x="${x}" y="${y + 20}" text-anchor="middle" font-size="14" fill="var(--ink)">힘 ${S.pow[k]}</text>${dots}`;
+    return `<circle cx="${x}" cy="${y}" r="37" fill="var(--${k}b)"/>${ART.tag(k, x, y + 6, .3)}<text x="${x}" y="${y + 24}" text-anchor="middle" font-size="17" font-weight="700" fill="var(--${k})">${ROLES[k]} ${S.pow[k]}</text>${dots}`;
   };
   const hot = Object.keys(ROLES).filter(k => S.pow[k] >= LIMIT - 1);
   const meter = (n, v) => `<div class="meter ${v <= 3 ? 'low' : ''}"><b>${n}</b><span class="cells" aria-hidden="true">${Array.from({ length: MAX }, (_, i) => `<i class="${i < v ? 'on' : ''}"></i>`).join('')}</span><b>${v}</b></div>`;
@@ -31,19 +31,19 @@ function board() {
   ${meter('민생', S.m)}${meter('권리', S.r)}
   <p>신임: ${Object.keys(ROLES).map(k => `${ROLES[k]} <b>${S.sc[k]}</b>`).join(' · ')}</p></section>`;
 }
-const head = () => `<div class="stack"><p class="lead">${ROUNDS}번 중 ${S.n + 1}번째 안건</p><h1>${issue(S).t}</h1><p>${issue(S).d}</p></div>`;
+const head = () => `<div class="agenda">${ART.scene(ISSUES.indexOf(issue(S)))}<div class="stack"><p class="lead">${ROUNDS}번 중 ${S.n + 1}번째 안건</p><h1>${issue(S).t}</h1><p>${issue(S).d}</p></div></div>`;
 const news = a => a.length ? `<ul class="news">${a.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
 
 const VIEWS = {
   setup() {
-    return `<div class="stack"><h1>힘이 한곳에 쏠리면 모두 져요</h1><p class="lead">국회, 정부, 법원이 되어 안건 ${ROUNDS}개를 풀어요. 나라를 지키면서 신임을 가장 많이 얻은 기관이 이겨요. 하지만 나라가 무너지면 이긴 기관은 없어요.</p></div>
-    <div class="stack"><h2>누가 맡을까요?</h2><p class="lead">한 화면을 돌려 가며 해요. 혼자 해도 되고, 모둠별로 한 기관씩 맡아도 돼요.</p><div class="seats">${Object.keys(ROLES).map(k => `<section class="seat ${k}"><h3>${ROLES[k]}</h3><p>${JOB[k]} ${GOAL[k]}</p><div class="seg" role="group" aria-label="${ROLES[k]} 맡을 사람"><button data-h="${k}" aria-pressed="${setup[k]}">사람</button><button data-c="${k}" aria-pressed="${!setup[k]}">컴퓨터</button></div></section>`).join('')}</div></div>
+    return `${ART.city()}<div class="stack"><h1>힘이 한곳에 쏠리면 모두 져요</h1><p class="lead">국회, 정부, 법원이 되어 안건 ${ROUNDS}개를 풀어요. 나라를 지키면서 신임을 가장 많이 얻은 기관이 이겨요. 하지만 나라가 무너지면 이긴 기관은 없어요.</p></div>
+    <div class="stack"><h2>누가 맡을까요?</h2><p class="lead">한 화면을 돌려 가며 해요. 혼자 해도 되고, 모둠별로 한 기관씩 맡아도 돼요.</p><div class="seats">${Object.keys(ROLES).map(k => `<section class="seat ${k}">${ART.house(k)}<h3>${ROLES[k]}</h3><p>${JOB[k]} ${GOAL[k]}</p><div class="seg" role="group" aria-label="${ROLES[k]} 맡을 사람"><button data-h="${k}" aria-pressed="${setup[k]}">사람</button><button data-c="${k}" aria-pressed="${!setup[k]}">컴퓨터</button></div></section>`).join('')}</div></div>
     <button class="btn" id="go" ${Object.values(setup).some(Boolean) ? '' : 'disabled'}>시작하기</button>
     <div class="card stack"><h3>나라가 무너지는 경우</h3><ul><li>한 기관의 힘이 ${LIMIT}이 되면 권력이 집중돼요. 법률을 시행하면 국회와 정부의 힘이 커지고, 견제하면 줄어요.</li><li>민생이 0이 되면 시민의 생활이 무너져요. 안건마다 2씩 나빠지니 법률로 풀어야 해요.</li><li>권리가 0이 되면 시민의 자유가 사라져요.</li></ul></div>`;
   },
   play() {
     const k = ROLE_OF[S.ph], o = options(S), b = S.bill === null ? null : bill(S);
-    return `${head()}<div class="table">${board()}<section class="play stack ${k}"><div class="turn"><span>${ROLES[k]} 차례</span><h2>${o.q}</h2><span class="now">민생 ${S.m} · 권리 ${S.r} · 힘 국회 ${S.pow.L}, 정부 ${S.pow.E}, 법원 ${S.pow.J}</span></div>
+    return `${head()}<div class="table">${board()}<section class="play stack ${k}"><div class="turn"><div class="who">${ART.house(k)}<div><span>${ROLES[k]} 차례</span><h2>${o.q}</h2></div></div><span class="now">민생 ${S.m} · 권리 ${S.r} · 힘 국회 ${S.pow.L}, 정부 ${S.pow.E}, 법원 ${S.pow.J}</span></div>
     ${b ? `<div class="card stack"><h3>${b.n}</h3><p>${b.d}</p><p class="lead">민생 ${sgn(b.m)} · 권리 ${sgn(b.r)} · 찬성 ${b.seats}석</p>${S.enf === 'wide' ? `<p><b>정부의 시행:</b> ${issue(S).ex}</p>` : S.enf ? `<p><b>정부의 시행:</b> ${{ law: '법이 정한 대로 시행했다.', min: '꼭 필요한 곳에만 시행했다.', fixed: '범위를 넓혔다가 국정조사 뒤 바로잡았다.' }[S.enf]}</p>` : ''}</div>` : ''}
     ${o.o.map(x => `<button class="opt" data-o="${x.id}"><b>${x.t}</b><span>${x.d}</span><i>${x.e}</i></button>`).join('')}
     ${S.notes.length ? `<div class="card stack"><h3>지금까지</h3>${news(S.notes)}</div>` : ''}</section></div>`;
@@ -59,7 +59,7 @@ const VIEWS = {
   end() {
     const o = S.over, w = winners(S), u = S.uses, used = Object.keys(LAWS).filter(k => u[k]);
     const T = { power: [`${ROLES[o.who]}에 권력이 집중됐어요`, `${ROLES[o.who]}의 힘이 ${LIMIT}이 될 때까지 다른 기관이 충분히 견제하지 못했어요. 신임 점수와 관계없이 모두 졌어요.`], r: ['시민의 권리가 사라졌어요', '문제를 푸는 동안 자유를 너무 많이 제한했어요. 모두 졌어요.'], m: ['시민의 생활이 무너졌어요', '문제를 제때 풀지 못했어요. 견제만 하고 합의하지 못하면 나라도 움직이지 않아요. 모두 졌어요.'], ok: ['나라를 지켰어요', `신임을 가장 많이 얻은 기관은 ${w.map(k => ROLES[k]).join(', ')}${w.length > 1 ? '이에요. 공동 승리예요' : '이에요'}.`] }[o.why];
-    return `<div class="stack"><h1>${T[0]}</h1><p class="lead">${T[1]}</p></div><div class="table">${board()}<section class="play stack"><h2>이번 판에서 쓴 견제</h2>
+    return `${ART.city(o.why, o.who)}<div class="stack"><h1>${T[0]}</h1><p class="lead">${T[1]}</p></div><div class="table">${board()}<section class="play stack"><h2>이번 판에서 쓴 견제</h2>
     ${used.length ? used.map(k => `<div class="card stack"><h3>${LAWS[k][1]} ${u[k]}번 <span class="lead">${LAWS[k][0]}</span></h3><p>${LAWS[k][3]}</p><p class="lead">${LAWS[k][2]}</p></div>`).join('') : '<p>한 번도 견제하지 않았어요.</p>'}
     ${used.length < 5 ? `<p class="lead">쓰지 않은 견제: ${Object.keys(LAWS).filter(k => !u[k]).map(k => LAWS[k][1]).join(', ')}</p>` : ''}</section></div>
     <div class="stack"><h2>안건별 기록</h2><div class="card scroll"><table><thead><tr><th>안건</th><th>법률안</th><th>결과</th><th>민생</th><th>권리</th></tr></thead><tbody>${S.log.map(l => `<tr><td>${ISSUES[l.i].t}</td><td>${ISSUES[l.i].bills[l.b].n}</td><td>${l.law ? '시행' : '시행되지 않음'}</td><td>${sgn(l.dm)}</td><td>${sgn(l.dr)}</td></tr>`).join('')}</tbody></table></div></div>

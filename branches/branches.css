@@ -36,3 +36,10 @@ pre{white-space:pre-wrap;font:inherit;font-size:16px;margin:0}
 .now{display:none}
 @media(max-width:780px){.now{display:block;font-size:15px}.table{grid-template-columns:minmax(0,1fr)}.table .play{order:-1}.table .play .turn{order:0}}
 @media(max-width:520px){main{padding:20px 14px 36px}.bar{padding:6px 14px;font-size:15px}}
+
+/* 그림 */
+.hero,.scene,.house{display:block;width:100%}.hero{aspect-ratio:32/9;height:auto;border-radius:12px}.scene{border-radius:10px}
+.agenda{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}
+.seat .house{height:130px}.who{display:flex;gap:14px;align-items:center}.who .house{width:84px;height:72px;flex:none;background:#fff;border-radius:8px;padding:5px}
+@media(max-width:780px){.agenda{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px}}
+@media(max-width:520px){.agenda{grid-template-columns:minmax(0,1fr)}.who .house{width:64px;height:56px}.seat .house{height:104px}}
