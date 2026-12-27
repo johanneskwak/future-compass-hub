@@ -884,3 +884,48 @@ body {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── 두 장부 ─────────────────────────────────────── */
+/* 지도 그림은 정사각형이라, 그릇도 정사각형으로 두어야 항구 표시가 어긋나지 않는다 */
+#map-section { container-type: size; }
+#map-container { inset: auto; left: 50%; top: 50%; width: max(100cqw, 100cqh); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.port-marker-label { opacity: 1; font-size: 0.8rem; }
+#trust-box { padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.trust-row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; }
+.trust-row b { color: var(--gold); min-width: 1.8em; text-align: right; }
+.trust-bar { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.trust-bar i { display: block; height: 100%; width: 50%; background: linear-gradient(to right, #c0563b, #d9b64a 50%, #3fae78); background-size: 340px 100%; transition: width 0.5s; }
+#trust-note { font-size: 0.85rem; color: var(--text-dim); margin: 0.25rem 0 0; }
+#finish-btn { width: 100%; min-height: 44px; margin-top: 0.5rem; padding: 0.5rem; border: 1px solid var(--gold); border-radius: 8px; background: rgba(244,208,63,0.14); color: var(--gold); font: 700 0.95rem var(--font-serif); cursor: pointer; }
+.dec-modal { width: min(640px, 95vw); max-height: 94vh; overflow-y: auto; padding: 0; }
+.end-modal { width: min(820px, 95vw); }
+#dec-img, #end-img { display: block; width: 100%; aspect-ratio: 16/8; object-fit: cover; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.dec-body { padding: 0 1.3rem 1.3rem; line-height: 1.7; word-break: keep-all; }
+#dec-year, #dec-year2 { color: var(--gold); font-size: 0.95rem; }
+.dec-body h2 { font-size: 1.5rem; margin: 0.1rem 0 0.4rem; } .dec-body h3 { margin: 1rem 0 0.5rem; }
+#dec-opts { display: grid; gap: 0.6rem; margin-top: 0.9rem; }
+.dec-btn { min-height: 52px; padding: 0.7rem 1rem; border: 1.5px solid var(--border); border-radius: 10px; background: var(--glass); color: var(--text); font: 600 1rem/1.5 var(--font-serif); text-align: left; cursor: pointer; }
+.dec-btn:hover, .dec-btn:focus-visible { border-color: var(--gold); background: rgba(244,208,63,0.12); }
+.dec-picked { font-weight: 700; color: var(--gold); margin-top: 0.8rem; }
+.two-ledgers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin: 0.7rem 0; }
+.two-ledgers > div { background: #efe2c4; color: #2c2114; border-radius: 8px; padding: 0.8rem; }
+.two-ledgers > div + div { background: #dfe6d6; } .two-ledgers h4 { font-size: 0.95rem; margin: 0 0 0.3rem; } .two-ledgers b { float: right; }
+.dec-fact { font-size: 0.95rem; border-left: 4px solid var(--gold); padding-left: 0.8rem; margin: 0.8rem 0; } .dec-card { color: var(--gold); margin-bottom: 0.8rem; }
+#end-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.9rem; }
+#end-stats div { background: var(--glass); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; text-align: center; } #end-stats span { display: block; font-size: 0.85rem; color: var(--text-dim); } #end-stats b { font-size: 1.25rem; color: var(--gold); }
+#end-book { overflow-x: auto; } #end-book table { width: 100%; border-collapse: collapse; font-size: 0.95rem; } #end-book th, #end-book td { padding: 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; } #end-book tbody th { color: var(--gold); white-space: nowrap; }
+#end-miss { margin: 0.8rem 0; color: var(--text-dim); font-size: 0.95rem; } #end-ref-label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+#end-ref { width: 100%; box-sizing: border-box; padding: 0.7rem; border-radius: 8px; border: 1px solid var(--border); background: rgba(0,0,0,0.25); color: var(--text); font: 1rem/1.6 var(--font-serif); }
+.end-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-end; margin-top: 0.8rem; }
+.card-face { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; } .collect-card .card-quote { font-style: normal; font-size: 0.85rem; line-height: 1.5; } .collect-card .card-name { font-size: 0.95rem; }
+.figure-big-emoji img { width: 180px; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; border: 2px solid var(--gold); } .figure-quote { font-style: normal; line-height: 1.6; }
+@media (max-width: 800px) {
+  #hud { flex-wrap: wrap; padding: 0.4rem 0.5rem; gap: 0.3rem; } .hud-group { flex-wrap: wrap; gap: 0.3rem; } .hud-item { padding: 0.2rem 0.45rem; } .hud-icon { display: none; } .hud-center { min-width: 0; flex-basis: 40%; } .hud-btn { min-width: 44px; min-height: 40px; }
+  #game-body { flex-direction: column; overflow-y: auto; } #map-section { flex: none; height: 270px; } #port-panel { width: 100%; border-left: 0; overflow: visible; flex: none; } #tab-content-area { overflow: visible; }
+  .port-marker-label { font-size: 0.7rem; padding: 0 5px; } .port-marker-emoji { display: none; } #map-legend { display: none; }
+  .two-ledgers { grid-template-columns: 1fr; } #end-stats { grid-template-columns: 1fr 1fr; } .dec-modal { max-height: 92dvh; }
+  .title-footer { display: none; }
+}
+.port-marker-label[data-port="리스본"], .port-marker:hover .port-marker-label[data-port="리스본"] { left: -6px; top: -4px; transform: translateX(-100%); }
+.port-marker-label[data-port="베네치아"], .port-marker:hover .port-marker-label[data-port="베네치아"] { left: 20px; top: -4px; transform: none; }
+.port-marker-label[data-port="말라카"], .port-marker:hover .port-marker-label[data-port="말라카"] { transform: translateX(-70%); }

@@ -13,22 +13,22 @@
 <!-- ══════════════ TITLE SCREEN ══════════════ -->
 <div id="screen-title" class="screen">
   <div class="title-overlay"></div>
-  <img src="images/banner.png" alt="대항해시대 배너" class="title-banner-img" onerror="this.style.display='none'">
+  <img src="images/banner.webp" alt="대항해시대 배너" class="title-banner-img" onerror="this.style.display='none'">
   <div class="title-content">
     <div class="title-compass">⚓</div>
     <h1 class="title-main">대항해시대</h1>
     <p class="title-sub">무역의 지배자</p>
     <p class="title-desc">
-      서기 1490년, 포르투갈 리스본.<br>
-      당신은 작은 카라벨 선박 한 척과 1,200금화를 손에 쥔 견습 선원이다.<br>
-      세계의 바다를 누비며 역사를 배우고, 무역의 제왕이 되어라.
+      작은 배 한 척과 금화 1,200G로 리스본을 떠나요. 항해는 모두 15번이에요.<br>
+      장부는 두 권이에요. 하나에는 우리가 번 돈을, 다른 하나에는 항구 사람들에게 생긴 일을 적어요.<br>
+      <small>1488년부터 1550년대까지의 일을 한 번의 항해에 모았어요.</small>
     </p>
     <div class="title-buttons">
       <button id="btn-start" class="btn-gold" onclick="startNewGame()">⛵ 새 항해 시작</button>
       <button id="btn-load" class="btn-silver" onclick="loadSavedGame()">📂 저장 불러오기</button>
     </div>
     <div class="title-footer">
-      <span>🌊 8개의 항구</span> · <span>📚 15개의 역사 퀴즈</span> · <span>🎴 역사 인물 카드 수집</span> · <span>⚔️ 랜덤 이벤트</span>
+      <span>🌊 8개의 항구</span> · <span>⚖️ 8번의 결정</span> · <span>📚 8개의 역사 퀴즈</span> · <span>🎴 인물 카드 11장</span>
     </div>
   </div>
 </div>
@@ -83,6 +83,13 @@
           <div class="hud-val" id="hud-days">0일</div>
         </div>
       </div>
+      <div class="hud-item">
+        <span class="hud-icon">⛵</span>
+        <div>
+          <div class="hud-label">남은 항해</div>
+          <div class="hud-val" id="hud-sails">15번</div>
+        </div>
+      </div>
     </div>
     <div class="hud-actions">
       <button class="hud-btn" onclick="openModal('modal-quests')" title="퀘스트">📜</button>
@@ -99,7 +106,7 @@
     <!-- World Map -->
     <div id="map-section">
       <div id="map-container">
-        <img src="images/world_map.png" alt="세계 지도" id="map-img" onerror="this.style.display='none'">
+        <img src="images/world_map.webp" alt="세계 지도" id="map-img" onerror="this.style.display='none'">
         <div id="map-overlay"></div>
         <div id="port-markers-layer"></div>
         <div id="ship-token">⛵</div>
@@ -124,6 +131,8 @@
           </div>
         </div>
       </div>
+
+      <div id="trust-box"><div class="trust-row"><span>현지 신뢰</span><b id="hud-trust">50</b><div class="trust-bar"><i id="trust-fill"></i></div></div><p id="trust-note"></p><button id="finish-btn" class="hidden" onclick="finishVoyage()">여기서 항해를 마치고 장부 보기</button></div>
 
       <!-- Tabs -->
       <div id="port-tabs">
@@ -226,6 +235,40 @@
   </div>
 </div>
 
+<!-- 항구의 결정 -->
+<div id="modal-decision" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dec-title">
+  <div class="modal-card dec-modal">
+    <img id="dec-img" src="" alt="">
+    <div class="dec-body">
+      <p id="dec-year"></p>
+      <h2 id="dec-title"></h2>
+      <p id="dec-text"></p>
+      <div id="dec-opts"></div>
+      <div id="dec-result" class="hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 항해 보고서 -->
+<div id="modal-end" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="end-title">
+  <div class="modal-card dec-modal end-modal">
+    <img id="end-img" src="" alt="">
+    <div class="dec-body">
+      <p id="dec-year2">항해 보고서</p>
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <h3>두 권의 장부</h3>
+      <div id="end-book"></div>
+      <p id="end-miss"></p>
+      <label for="end-ref" id="end-ref-label"></label>
+      <textarea id="end-ref" rows="3" oninput="writeRecord()" placeholder="이름이나 학교는 적지 마세요."></textarea>
+      <div class="end-btns"><button class="btn-silver" onclick="copyRecord()">기록 복사하기</button><button class="btn-gold" onclick="location.reload()">다시 항해하기</button></div>
+    </div>
+  </div>
+</div>
+<pre id="rec" hidden></pre>
+
 <!-- Figure Card Pop-up -->
 <div id="modal-figure-unlock" class="modal-overlay hidden" role="dialog" aria-modal="true">
   <div class="figure-unlock-card">
@@ -293,6 +336,7 @@
 <!-- Gold Particles -->
 <div id="particles-host"></div>
 
+<script src="ledger.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
